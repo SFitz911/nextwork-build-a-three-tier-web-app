@@ -1,0 +1,181 @@
+=== REAL AWS RUN: nextwork-build-a-three-tier-web-app  2026-12-02 20:16 CST  region us-east-1 ===
+AMI (AL2023 latest via SSM): ami-000d209a4fc9822c4
+$ terraform init -input=false -no-color
+Initializing the backend...
+Initializing provider plugins...
+- Reusing previous version of hashicorp/random from the dependency lock file
+- Reusing previous version of hashicorp/archive from the dependency lock file
+- Reusing previous version of hashicorp/aws from the dependency lock file
+- Using hashicorp/random v3.9.1 from the shared cache directory
+- Using hashicorp/archive v2.8.1 from the shared cache directory
+- Using hashicorp/aws v5.100.0 from the shared cache directory
+Terraform has been successfully initialized!
+$ terraform apply -auto-approve -input=false -no-color -var project_tag=nextwork-build-a-three-tier-web-app -target=aws_dynamodb_table.users -target=aws_iam_role.fn -target=aws_iam_role_policy_attachment.logs -target=aws_iam_role_policy.ddb -target=aws_lambda_function.fn -target=aws_api_gateway_rest_api.api -target=aws_api_gateway_resource.users -target=aws_api_gateway_method.get -target=aws_api_gateway_integration.lambda -target=aws_lambda_permission.apigw -target=aws_api_gateway_deployment.d -target=aws_api_gateway_stage.prod -target=random_id.suffix -target=aws_s3_bucket.site -target=aws_s3_bucket_public_access_block.site -target=aws_s3_object.site
+random_id.suffix: Creating...
+random_id.suffix: Creation complete after 0s [id=O5oYcg]
+aws_api_gateway_rest_api.api: Creating...
+aws_iam_role.fn: Creating...
+aws_dynamodb_table.users: Creating...
+aws_s3_bucket.site: Creating...
+aws_iam_role.fn: Creation complete after 0s [id=RetrieveUserData-role]
+aws_iam_role_policy_attachment.logs: Creating...
+aws_iam_role_policy_attachment.logs: Creation complete after 0s [id=RetrieveUserData-role-20261203021605168100000001]
+aws_api_gateway_rest_api.api: Creation complete after 0s [id=g2sx8zv8fh]
+aws_api_gateway_resource.users: Creating...
+aws_api_gateway_resource.users: Creation complete after 0s [id=suqctl]
+aws_api_gateway_method.get: Creating...
+aws_api_gateway_method.get: Creation complete after 0s [id=agm-g2sx8zv8fh-suqctl-GET]
+aws_s3_bucket.site: Creation complete after 1s [id=nextwork-three-tier-3b9a1872]
+aws_s3_bucket_public_access_block.site: Creating...
+aws_s3_object.site["config.js"]: Creating...
+aws_s3_object.site["style.css"]: Creating...
+aws_s3_object.site["index.html"]: Creating...
+aws_s3_object.site["script.js"]: Creating...
+aws_s3_object.site["style.css"]: Creation complete after 0s [id=style.css]
+aws_s3_object.site["script.js"]: Creation complete after 0s [id=script.js]
+aws_s3_object.site["config.js"]: Creation complete after 0s [id=config.js]
+aws_s3_object.site["index.html"]: Creation complete after 0s [id=index.html]
+aws_s3_bucket_public_access_block.site: Creation complete after 0s [id=nextwork-three-tier-3b9a1872]
+aws_dynamodb_table.users: Creation complete after 13s [id=UserData]
+aws_iam_role_policy.ddb: Creating...
+aws_lambda_function.fn: Creating...
+aws_iam_role_policy.ddb: Creation complete after 0s [id=RetrieveUserData-role:UserDataGetItemOnly]
+aws_lambda_function.fn: Creation complete after 6s [id=RetrieveUserData]
+aws_lambda_permission.apigw: Creating...
+aws_api_gateway_integration.lambda: Creating...
+aws_api_gateway_integration.lambda: Creation complete after 0s [id=agi-g2sx8zv8fh-suqctl-GET]
+aws_lambda_permission.apigw: Creation complete after 0s [id=AllowAPIGatewayInvoke]
+aws_api_gateway_deployment.d: Creating...
+aws_api_gateway_deployment.d: Creation complete after 0s [id=zn8btw]
+aws_api_gateway_stage.prod: Creating...
+aws_api_gateway_stage.prod: Creation complete after 1s [id=ags-g2sx8zv8fh-prod]
+Warning: Resource targeting is in effect
+You are creating a plan with the -target option, which means that the result
+of this plan may not represent all of the changes requested by the current
+configuration.
+The -target option is not for routine use, and is provided only for
+exceptional situations such as recovering from errors or mistakes, or when
+Terraform specifically suggests to use it as part of an error message.
+Warning: Applied changes may be incomplete
+The plan was created with the -target option in effect, so some changes
+requested in the configuration may have been ignored and the output values
+may not be fully updated. Run the following command to verify that no other
+changes are pending:
+    terraform plan
+Note that the -target option is not suitable for routine use, and is provided
+only for exceptional situations such as recovering from errors or mistakes,
+or when Terraform specifically suggests to use it as part of an error
+message.
+Apply complete! Resources: 19 added, 0 changed, 0 destroyed.
+Outputs:
+api_id = "g2sx8zv8fh"
+bucket = "nextwork-three-tier-3b9a1872"
+function_name = "RetrieveUserData"
+invoke_url = "https://g2sx8zv8fh.execute-api.us-east-1.amazonaws.com/prod/users"
+role_name = "RetrieveUserData-role"
+table_arn = "arn:aws:dynamodb:us-east-1:<ACCOUNT_ID>:table/UserData"
+$ terraform output -no-color
+api_id = "g2sx8zv8fh"
+bucket = "nextwork-three-tier-3b9a1872"
+function_name = "RetrieveUserData"
+invoke_url = "https://g2sx8zv8fh.execute-api.us-east-1.amazonaws.com/prod/users"
+role_name = "RetrieveUserData-role"
+table_arn = "arn:aws:dynamodb:us-east-1:<ACCOUNT_ID>:table/UserData"
+$ python3 checks.py
+PASS: Lambda deployed with nodejs20.x runtime
+PASS: inline policy: only dynamodb:GetItem on the UserData table
+PASS: GET /users?userId=1 -> 200 {"email":"test@example.com","name":"Test User","userId":"1"}
+PASS: unknown user -> 404
+PASS: missing userId -> 400
+PASS: Node.js handler tests pass against the mocked DynamoDB
+PASS: API has /users resource with GET
+PASS: GET /users uses Lambda proxy integration
+PASS: deployed to the prod stage
+SKIP: CloudFront checks (no distribution in this run; see README for why)
+PASS: website files uploaded (['config.js', 'index.html', 'script.js', 'style.css'])
+local API on http://localhost:3918/users
+PASS: frontend fetchUser('1') -> {"email":"test@example.com","name":"Test User","userId":"1"}
+PASS: frontend surfaces the API's 404 message
+PASS: end-to-end: frontend -> API -> Lambda -> DynamoDB
+ALL 8 CHECKS PASSED
+$ ./real-extra.sh
+$ curl 'https://g2sx8zv8fh.execute-api.us-east-1.amazonaws.com/prod/users?userId=1'
+{"email":"test@example.com","name":"Test User","userId":"1"}  [HTTP 200]
+$ curl 'https://g2sx8zv8fh.execute-api.us-east-1.amazonaws.com/prod/users?userId=404'
+{"message":"No user data found"}  [HTTP 404]
+$ curl 'https://g2sx8zv8fh.execute-api.us-east-1.amazonaws.com/prod/users'
+{"message":"userId query parameter is required"}  [HTTP 400]
+--- frontend script.js fetchUser() against the LIVE API
+fetchUser("1") -> {"email":"test@example.com","name":"Test User","userId":"1"}
+fetchUser("404") -> error: No user data found
+--- presentation tier files in the (private) S3 bucket
+2026-12-02 20:16:06        149 config.js
+2026-12-02 20:16:06        739 index.html
+2026-12-02 20:16:06        758 script.js
+2026-12-02 20:16:06        554 style.css
+=== checks finished 20:16 CST ===
+=== TEARDOWN 2026-12-02 20:16 CST ===
+$ terraform destroy -auto-approve -input=false -no-color -var project_tag=nextwork-build-a-three-tier-web-app -target=aws_dynamodb_table.users -target=aws_iam_role.fn -target=aws_iam_role_policy_attachment.logs -target=aws_iam_role_policy.ddb -target=aws_lambda_function.fn -target=aws_api_gateway_rest_api.api -target=aws_api_gateway_resource.users -target=aws_api_gateway_method.get -target=aws_api_gateway_integration.lambda -target=aws_lambda_permission.apigw -target=aws_api_gateway_deployment.d -target=aws_api_gateway_stage.prod -target=random_id.suffix -target=aws_s3_bucket.site -target=aws_s3_bucket_public_access_block.site -target=aws_s3_object.site
+aws_s3_bucket_public_access_block.site: Destroying... [id=nextwork-three-tier-3b9a1872]
+aws_s3_object.site["config.js"]: Destroying... [id=config.js]
+aws_lambda_permission.apigw: Destroying... [id=AllowAPIGatewayInvoke]
+aws_s3_object.site["index.html"]: Destroying... [id=index.html]
+aws_iam_role_policy.ddb: Destroying... [id=RetrieveUserData-role:UserDataGetItemOnly]
+aws_api_gateway_stage.prod: Destroying... [id=ags-g2sx8zv8fh-prod]
+aws_s3_object.site["style.css"]: Destroying... [id=style.css]
+aws_s3_object.site["script.js"]: Destroying... [id=script.js]
+aws_iam_role_policy_attachment.logs: Destroying... [id=RetrieveUserData-role-20261203021605168100000001]
+aws_s3_object.site["index.html"]: Destruction complete after 0s
+aws_s3_object.site["style.css"]: Destruction complete after 0s
+aws_s3_object.site["script.js"]: Destruction complete after 0s
+aws_s3_object.site["config.js"]: Destruction complete after 0s
+aws_lambda_permission.apigw: Destruction complete after 0s
+aws_iam_role_policy_attachment.logs: Destruction complete after 0s
+aws_iam_role_policy.ddb: Destruction complete after 0s
+aws_s3_bucket_public_access_block.site: Destruction complete after 0s
+aws_s3_bucket.site: Destroying... [id=nextwork-three-tier-3b9a1872]
+aws_api_gateway_stage.prod: Destruction complete after 1s
+aws_api_gateway_deployment.d: Destroying... [id=zn8btw]
+aws_api_gateway_deployment.d: Destruction complete after 0s
+aws_api_gateway_integration.lambda: Destroying... [id=agi-g2sx8zv8fh-suqctl-GET]
+aws_api_gateway_integration.lambda: Destruction complete after 0s
+aws_api_gateway_method.get: Destroying... [id=agm-g2sx8zv8fh-suqctl-GET]
+aws_lambda_function.fn: Destroying... [id=RetrieveUserData]
+aws_s3_bucket.site: Destruction complete after 1s
+random_id.suffix: Destroying... [id=O5oYcg]
+random_id.suffix: Destruction complete after 0s
+aws_api_gateway_method.get: Destruction complete after 0s
+aws_api_gateway_resource.users: Destroying... [id=suqctl]
+aws_api_gateway_resource.users: Destruction complete after 0s
+aws_api_gateway_rest_api.api: Destroying... [id=g2sx8zv8fh]
+aws_lambda_function.fn: Destruction complete after 0s
+aws_iam_role.fn: Destroying... [id=RetrieveUserData-role]
+aws_dynamodb_table.users: Destroying... [id=UserData]
+aws_api_gateway_rest_api.api: Destruction complete after 0s
+aws_iam_role.fn: Destruction complete after 0s
+aws_dynamodb_table.users: Destruction complete after 6s
+Warning: Resource targeting is in effect
+You are creating a plan with the -target option, which means that the result
+of this plan may not represent all of the changes requested by the current
+configuration.
+The -target option is not for routine use, and is provided only for
+exceptional situations such as recovering from errors or mistakes, or when
+Terraform specifically suggests to use it as part of an error message.
+Warning: Applied changes may be incomplete
+The plan was created with the -target option in effect, so some changes
+requested in the configuration may have been ignored and the output values
+may not be fully updated. Run the following command to verify that no other
+changes are pending:
+    terraform plan
+Note that the -target option is not suitable for routine use, and is provided
+only for exceptional situations such as recovering from errors or mistakes,
+or when Terraform specifically suggests to use it as part of an error
+message.
+Destroy complete! Resources: 19 destroyed.
+$ aws logs delete-log-group --log-group-name /aws/lambda/RetrieveUserData   (auto-created by Lambda, not managed by Terraform)
+$ terraform state list   (should be empty)
+data.archive_file.fn
+$ aws resourcegroupstaggingapi get-resources --tag-filters Key=Project,Values=nextwork-build-a-three-tier-web-app
+(the tagging API can still list just-terminated instances/volumes for a while; direct checks below are authoritative)
+$ live EC2 instances / volumes / VPCs tagged Project=nextwork-build-a-three-tier-web-app (should be empty)
+=== teardown verified 20:17 CST ===

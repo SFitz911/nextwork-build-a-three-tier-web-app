@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NextWork - Three-Tier App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>NextWork User Lookup</h1>
+    <p>Presentation tier: S3 + CloudFront &middot; Logic tier: API Gateway + Lambda &middot; Data tier: DynamoDB</p>
+    <form id="lookup">
+      <label for="userId">User ID</label>
+      <input id="userId" name="userId" placeholder="e.g. 1" required>
+      <button type="submit">Get user data</button>
+    </form>
+    <pre id="result" aria-live="polite"></pre>
+  </main>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

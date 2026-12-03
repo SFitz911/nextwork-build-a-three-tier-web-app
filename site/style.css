@@ -1,0 +1,5 @@
+body{font-family:system-ui,sans-serif;background:#f8f5f1;color:#211e1d;display:grid;place-items:center;min-height:100vh;margin:0}
+main{background:#fff;padding:2rem 2.5rem;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.08);max-width:520px}
+h1{margin-top:0;color:#5b3cc4}input{padding:.5rem;border:1px solid #ccc;border-radius:8px;margin:0 .5rem}
+button{padding:.5rem 1rem;border:0;border-radius:8px;background:#5b3cc4;color:#fff;cursor:pointer}
+pre{background:#211e1d;color:#c9f;padding:1rem;border-radius:8px;min-height:3rem;white-space:pre-wrap}

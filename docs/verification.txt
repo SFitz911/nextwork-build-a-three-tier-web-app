@@ -1,0 +1,38 @@
+$ (cd lambda && npm install --silent --no-audit --no-fund >/dev/null) && PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH TF_PLUGIN_CACHE_DIR=/workspace/nextwork-portfolio/tf-plugin-cache ./local-test.sh
+
+Success! The configuration is valid.
+
+Apply complete! Resources: 22 added, 0 changed, 0 destroyed.
+api_id = "sfmq8ajlnk"
+bucket = "nextwork-three-tier-3506c715"
+cdn_domain = "tl1feytqudzvm.cloudfront.net"
+distribution_arn = "arn:aws:cloudfront::123456789012:distribution/G3I5EPRGO7IVL"
+distribution_id = "G3I5EPRGO7IVL"
+function_name = "RetrieveUserData"
+invoke_url = "https://sfmq8ajlnk.execute-api.us-east-1.amazonaws.com/prod/users"
+role_name = "RetrieveUserData-role"
+table_arn = "arn:aws:dynamodb:us-east-1:123456789012:table/UserData"
+PASS: Lambda deployed with nodejs20.x runtime
+PASS: inline policy: only dynamodb:GetItem on the UserData table
+PASS: GET /users?userId=1 -> 200 {"userId":"1","name":"Test User","email":"test@example.com"}
+PASS: unknown user -> 404
+PASS: missing userId -> 400
+
+PASS: Node.js handler tests pass against the mocked DynamoDB
+PASS: API has /users resource with GET
+PASS: GET /users uses Lambda proxy integration
+PASS: deployed to the prod stage
+PASS: CloudFront serves index.html by default
+PASS: viewers are redirected to HTTPS
+PASS: origin is the S3 bucket via OAC
+PASS: bucket blocks all public access
+PASS: bucket policy: only this distribution may GetObject
+PASS: website files uploaded (['config.js', 'index.html', 'script.js', 'style.css'])
+local API on http://localhost:3918/users
+PASS: frontend fetchUser('1') -> {"userId":"1","name":"Test User","email":"test@example.com"}
+PASS: frontend surfaces the API's 404 message
+
+PASS: end-to-end: frontend -> API -> Lambda -> DynamoDB
+ALL 13 CHECKS PASSED
+
+[exit code 0]
